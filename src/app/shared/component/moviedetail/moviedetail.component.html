@@ -1,0 +1,50 @@
+<div class="movie-container" *ngIf="movieDetails">
+
+  <!-- 🎥 Banner Section -->
+  <div class="banner"
+       [style.backgroundImage]="'url(https://image.tmdb.org/t/p/original' + movieDetails.backdrop_path + ')'">
+    <div class="overlay">
+      <img class="poster"
+           [src]="'https://image.tmdb.org/t/p/w500' + movieDetails.poster_path">
+
+      <div class="info">
+        <h1>{{ movieDetails.title }}</h1>
+        <p class="rating">⭐ {{ movieDetails.vote_average }} / 10</p>
+        <p class="overview">{{ movieDetails.overview }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🎞 Trailer -->
+  <div class="section" *ngIf="getTrailer()">
+    <h2>Trailer</h2>
+    <iframe width="100%" height="400"
+      [src]="'https://www.youtube.com/embed/' + getTrailer().key | safe">
+    </iframe>
+  </div>
+
+  <!-- 👥 Cast -->
+  <div class="section" *ngIf="movieCredits">
+    <h2>Top Cast</h2>
+    <div class="cast-list">
+      <div class="cast-card" *ngFor="let c of movieCredits.cast">
+        <img [src]="c.profile_path 
+          ? 'https://image.tmdb.org/t/p/w185' + c.profile_path 
+          : 'assets/no-image.png'">
+        <p class="name">{{ c.name }}</p>
+        <p class="character">{{ c.character }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🎬 Crew -->
+  <div class="section" *ngIf="movieCredits">
+    <h2>Crew</h2>
+    <ul>
+      <li *ngFor="let cr of movieCredits.crew">
+        {{ cr.name }} – {{ cr.job }}
+      </li>
+    </ul>
+  </div>
+
+</div>
