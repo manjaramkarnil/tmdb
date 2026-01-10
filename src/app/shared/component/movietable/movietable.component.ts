@@ -1,44 +1,4 @@
-// import { Component, OnInit } from '@angular/core';
-// import { TmdbService } from '../../service/tmdb.service';
-// import { Imove } from '../../models/move';
-// import { MatTableDataSource, MatTable, MatHeaderCell, MatCell, MatColumnDef, MatCellDef, MatRowDef, MatHeaderRowDef, MatHeaderCellDef } from '@angular/material/table'
 
-// @Component({
-//   selector: 'app-movietable',
-//   imports: [MatTable, MatHeaderCell, MatCell, MatColumnDef, MatCellDef, MatRowDef, MatHeaderRowDef, MatHeaderCellDef],
-//   templateUrl: './movietable.component.html',
-//   styleUrl: './movietable.component.scss'
-// })
-// export class MovietableComponent implements OnInit {
-//  displayColumns : string[] = ["poster_path","title","release_date","vote_average"];
-
-//   dataSource  = new MatTableDataSource<Imove>()
-
-//   toTalMovieCound !: number
-
-//   constructor(private _moveService : TmdbService){}  
-
-//   ngOnInit(): void {
-//     this.fetchMoves()
-//   }
-
-//   fetchMoves(){
-//     this._moveService.getMovies(1)
-//     .subscribe({
-//       next : data =>{
-//         console.log(data);
-//         this.dataSource.data = data.results
-//         this.toTalMovieCound = data.total_results
-        
-
-//       },error : err =>{
-//         console.log(err);
-        
-//       }
-//     })
-//   }
-
-// } 
 
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';

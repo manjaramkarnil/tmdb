@@ -3,15 +3,18 @@ import { Injectable } from '@angular/core';
 import { ApiConfig, Apiresponse, Imove, } from '../models/move';
 import { animationFrameScheduler, catchError, forkJoin, map, Observable, throwError } from 'rxjs';
 import { error } from 'console';
+import { environment } from '../environment/environment.prod';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TmdbService {
 
+ 
+
   private readonly apiConfig : ApiConfig = {
     baseUrl : `https://api.themoviedb.org/3`,
-    apikey : `1ab0b6ee06ec01c77561b6ad6e0c1901`,
+    apikey : environment.apikey,
     deFaultLanguage : `en-US`
 
   }
